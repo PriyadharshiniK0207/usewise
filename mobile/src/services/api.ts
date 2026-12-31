@@ -217,7 +217,8 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
 
   const doFetch = async (token?: string) => {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 12000);
+    // Allow extra time on Render Free tier cold start (~30–50s wake-up)
+    const timer = setTimeout(() => controller.abort(), 50000);
     try {
       return await fetch(`${baseUrl}${path}`, {
         method,
